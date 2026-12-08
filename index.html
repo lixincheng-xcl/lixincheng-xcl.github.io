@@ -3,153 +3,111 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Personal homepage of Xincheng Li.">
-    <title>Xincheng Li</title>
+    <meta name="description" content="Xincheng Li, Master's student in Artificial Intelligence at the University of Auckland. Research in medical imaging, multimodal models, and computer vision.">
+    <title>Xincheng Li | Academic Homepage</title>
     <link rel="stylesheet" href="styles.css">
+    <script defer src="navigation.js"></script>
   </head>
-  <body class="home">
+  <body id="top">
+    <a class="skip-link" href="#about">Skip to content</a>
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="index.html">Xincheng Li</a>
-        <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation">
-        <label class="nav-button" for="nav-toggle"><span></span><span></span><span></span></label>
-        <div class="nav-links">
-          <a class="active" href="index.html">About</a>
-          <a href="news.html">News</a>
-          <a href="papers.html">Papers</a>
-          <span class="theme-mark" aria-hidden="true"></span>
+        <a class="brand" href="#top">Homepage</a>
+        <button class="nav-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" hidden><span></span></button>
+        <div class="nav-links" id="site-menu">
+          <a href="#about">About Me</a>
+          <a href="#research">Research Topics</a>
+          <a href="#news">News</a>
+          <a href="#papers">Publications</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
         </div>
+        <span class="theme-mark" role="img" aria-label="Follows system appearance" title="Follows system appearance">&#9684;</span>
       </nav>
     </header>
 
-    <main class="home-main">
-      <section class="home-hero" id="about">
-        <div class="home-copy">
-          <h1><span>Xincheng</span> Li</h1>
-          <p class="home-affiliation">School of Computer Science, University of Auckland</p>
-
-          <div class="home-layout">
-            <div class="home-text">
-              <p>
-                I am a Master's student in Artificial Intelligence at the School
-                of Computer Science, University of Auckland. My academic interests
-                lie at the intersection of machine learning, computer vision,
-                generative AI, and multimodal intelligence. My supervisor is
-                <a href="https://zhangxinyu-xyz.github.io/" target="_blank" rel="noopener">Dr. Xinyu Zhang</a>
-                (Assistant Professor).
-              </p>
-              <p>
-                I am particularly interested in visual and multimodal perception,
-                understanding and reasoning, as well as reliable learning methods
-                for real-world intelligent systems. This website presents my
-                research interests, projects, publications, and recent academic
-                updates. For academic or project-related communication, please
-                contact me at
-                <a href="mailto:xli798@aucklanduni.ac.nz">xli798@aucklanduni.ac.nz</a>
-                or <a href="mailto:xincheng.li0306@gmail.com">xincheng.li0306@gmail.com</a>.
-              </p>
-              
-
-              <div class="callout">
-                <h2>💥🔥📣 Call For Everyone</h2>
-                <p>
-                  I welcome researchers and practitioners who share an interest in
-                  machine learning, computer vision, generative AI, multimodal
-                  intelligence, and applied intelligent systems. Please feel free
-                  to contact me to exchange ideas, discuss research, or explore
-                  potential collaborations.
-                </p>
-                
-              </div>
-            </div>
-
-            <div class="home-photo-wrap">
-              <img class="home-photo" src="assets/personal%20logo.JPG" alt="Xincheng Li profile photo">
-            </div>
-          </div>
-
-          <section class="research-block">
-            <h2>Research Topics</h2>
-            <p>
-              My research focuses on designing machine learning algorithms to
-              <u>understand and depict</u> the real large-scale unstructured data,
-              and <u>generate and create</u> the synthetic data to simulate the real
-              world.
-            </p>
-            <p>
-              Specifically, my research topics center on Machine Learning and
-              Computer Vision, especially in:
-            </p>
-            <ul>
-              <li>Generative AI: Image/Video generation/editing</li>
-              <li>Foundation model pre-training: Foundation and human-centric pre-training</li>
-              <li>Self-supervised / un-supervised / semi-supervised learning</li>
-              <li>Medical AI: Multimodal large language models for medical imaging and medical image segmentation</li>
-              <li>Object/Attribute detection/recognition; Image/Text-to-image retrieval</li>
-            </ul>
-          </section>
-
-          <nav class="social-row" aria-label="Profile links">
-            <a class="social-icon email-icon" href="mailto:xli798@aucklanduni.ac.nz" aria-label="Email Xincheng Li">
-              <span></span>
-            </a>
-            <a class="social-icon github-icon" href="https://github.com/lixincheng-xcl" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-              <img src="assets/github.svg" alt="">
-            </a>
-            <a class="social-icon linkedin-icon" href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn placeholder">
-              <span>in</span>
-            </a>
-            <a class="social-icon scholar-icon" href="https://scholar.google.com/citations?user=MkyIWZgAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" aria-label="Google Scholar profile">
-              <img src="assets/scholar.png" alt="">
-            </a>
-            <a class="social-icon orcid-icon" href="https://orcid.org/0009-0007-2730-2737" target="_blank" rel="noreferrer" aria-label="ORCID profile">
-              <span>iD</span>
-            </a>
-            <a class="social-icon university-icon" href="https://www.auckland.ac.nz" target="_blank" rel="noreferrer" aria-label="University of Auckland">
-              <img src="assets/auckland.svg" alt="">
-            </a>
-          </nav>
-
-          <section class="home-section home-news" id="news">
-            <h2>News</h2>
-            <div class="home-scroll-window">
-              <ol class="home-news-list">
-                <li>
-                  <time datetime="2025-10">Oct, 2025</time>
-                  <span>💥 Joined Prof. Hong Qiao's(Member of the Chinese Academy of Sciences) research group at the State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences, for a six-month internship on multimodal brain-computer interfaces and computer vision.</span>
-                </li>
-                <li>
-                  <time datetime="2025-04">Apr, 2025</time>
-                  <span>🔥 Started a research collaboration in computer vision and image segmentation with the Biomedical Information Laboratory at South China University of Technology; two manuscripts are currently being prepared for submission to CAS Q2 journals.</span>
-                </li>
-              </ol>
-            </div>
-          </section>
-
-          <section class="home-section home-papers" id="papers">
-            <div class="home-section-title">
-              <h2>Papers</h2>
-              <a href="papers.html">(📖 Full List)</a>
-            </div>
-            <div class="home-scroll-window">
-              <p class="coming-soon">Coming soon</p>
-            </div>
-          </section>
-
-          <section class="email-notice" aria-label="Official email notice">
-            <h2>Official Email Notice (Anti-Scam)</h2>
-            <p>My only non-uni email is: <a href="mailto:xincheng.li0306@gmail.com">xincheng.li0306@gmail.com</a>.</p>
-            <p>I will <strong>never</strong> contact you from any other email address (other than my official university email or this Gmail) to request</p>
-            <p>WhatsApp/Telegram/WeChat details or any personal information.</p>
-            <p>If you receive any suspicious message claiming to be me, please ignore it and verify using the email address above.</p>
-          </section>
+    <div class="layout">
+      <aside class="profile" aria-labelledby="profile-name">
+        <img class="portrait" src="assets/personal%20logo.JPG" width="174" height="174" alt="Portrait of Xincheng Li">
+        <div class="identity">
+          <h1 id="profile-name">Xincheng Li</h1>
+          <p>School of Computer Science<br>University of Auckland</p>
+          <p class="profile-role">Master's student in Artificial Intelligence</p>
+          <p class="location">Auckland, New Zealand</p>
         </div>
-      </section>
-    </main>
+        <nav class="profiles" aria-label="Contact and academic profiles">
+          <a href="mailto:xli798@aucklanduni.ac.nz"><span class="symbol" aria-hidden="true">&#9993;</span>Email</a>
+          <a href="https://www.linkedin.com"><span class="monogram" aria-hidden="true">in</span>LinkedIn</a>
+          <a href="https://github.com/lixincheng-xcl"><img src="assets/github.svg" alt="" width="16" height="16">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=MkyIWZgAAAAJ&amp;hl=en"><img src="assets/scholar.png" alt="" width="16" height="16">Google Scholar</a>
+          <a href="https://orcid.org/0009-0007-2730-2737"><span class="monogram orcid" aria-hidden="true">iD</span>ORCID</a>
+          <a href="https://www.auckland.ac.nz"><img src="assets/auckland.svg" alt="" width="16" height="16">University of Auckland</a>
+        </nav>
+      </aside>
 
-    <footer class="footer">
-      <p>© Copyright 2026 Xincheng Li.</p>
-    </footer>
-    <a class="back-to-top" href="#about" aria-label="Back to top">⌃</a>
+      <main class="article">
+        <section id="about">
+          <h2><span aria-hidden="true">&#128522;</span> About Me</h2>
+          <p>I am a Master's student in Artificial Intelligence at the School of Computer Science, University of Auckland. My supervisor is <a href="https://zhangxinyu-xyz.github.io/">Dr. Xinyu Zhang</a> (Assistant Professor).</p>
+          <p>My interests span machine learning, computer vision, generative AI, and multimodal intelligence. I am especially interested in how models connect images with language and how they learn reliable visual representations for tasks such as medical image segmentation.</p>
+          <p>For research or project enquiries, contact me at <a href="mailto:xli798@aucklanduni.ac.nz">xli798@aucklanduni.ac.nz</a> or <a href="mailto:xincheng.li0306@gmail.com">xincheng.li0306@gmail.com</a>.</p>
+          <aside class="callout" aria-labelledby="call-title">
+            <h3 id="call-title"><span aria-hidden="true">💥🔥📣</span> Call For Everyone</h3>
+            <p>I welcome researchers and practitioners who share an interest in machine learning, computer vision, generative AI, multimodal intelligence, and applied intelligent systems. Please feel free to contact me to exchange ideas, discuss research, or explore potential collaborations.</p>
+          </aside>
+        </section>
+
+        <section id="research">
+          <h2><span aria-hidden="true">💡</span> Research Topics</h2>
+          <p>I design machine learning methods to <u>understand and represent</u> large collections of unstructured data and to <u>generate synthetic data</u> that reflects real-world conditions.</p>
+          <p>My research in machine learning and computer vision focuses on five areas:</p>
+          <ul>
+            <li><strong>Generative AI:</strong> Image and video generation and editing.</li>
+            <li><strong>Foundation model pre-training:</strong> Learning general-purpose visual representations, including representations of people and their actions.</li>
+            <li><strong>Learning with limited labels:</strong> Self-supervised, unsupervised, and semi-supervised learning.</li>
+            <li><strong>Medical AI:</strong> Multimodal large language models that connect medical images with clinical text, and segmentation methods that delineate anatomical structures and lesions.</li>
+            <li><strong>Recognition and retrieval:</strong> Detecting objects, recognizing their attributes, and retrieving images using visual or text queries.</li>
+          </ul>
+        </section>
+
+        <section id="news">
+          <h2><span aria-hidden="true">🔥</span> News</h2>
+          <div class="list-window">
+            <ul>
+              <li><time datetime="2025-10">Oct 2025</time> · 💥 I began a six-month internship on multimodal brain-computer interfaces and computer vision in Prof. Hong Qiao's group at the Institute of Automation, Chinese Academy of Sciences.</li>
+              <li><time datetime="2025-04">Apr 2025</time> · 🔥 I began a collaboration on computer vision and image segmentation with the Biomedical Information Laboratory at South China University of Technology. We were preparing two manuscripts for submission to CAS Q2 journals.</li>
+            </ul>
+          </div>
+          <a class="archive-link" href="news.html">All news</a>
+        </section>
+
+        <section id="papers">
+          <h2><span aria-hidden="true">&#128221;</span> Selected Publications</h2>
+          <div class="list-window"><p>Coming soon</p></div>
+          <a class="archive-link" href="papers.html">(📖 Full List)</a>
+        </section>
+
+        <section id="education">
+          <h2><span aria-hidden="true">📖</span> Education</h2>
+          <ul><li><strong>Master's studies in Artificial Intelligence</strong> (in progress), School of Computer Science, <a href="https://www.auckland.ac.nz">University of Auckland</a>, New Zealand.</li></ul>
+        </section>
+
+        <section id="experience">
+          <h2><span aria-hidden="true">&#128187;</span> Research Experience</h2>
+          <ul>
+            <li><strong>Institute of Automation, Chinese Academy of Sciences.</strong> Six-month research internship starting in October 2025 at the State Key Laboratory of Multimodal Artificial Intelligence Systems. I worked on multimodal brain-computer interfaces and computer vision with Prof. Hong Qiao, a member of the Chinese Academy of Sciences.</li>
+            <li><strong>South China University of Technology.</strong> Research collaboration with the Biomedical Information Laboratory on computer vision and image segmentation, starting in April 2025.</li>
+          </ul>
+        </section>
+
+        <aside class="email-notice" id="email-notice" aria-labelledby="email-title">
+          <h3 id="email-title">Official Email Notice (Anti-Scam)</h3>
+          <p>My only non-uni email is: <a href="mailto:xincheng.li0306@gmail.com">xincheng.li0306@gmail.com</a>.</p>
+          <p>I will <strong>never</strong> contact you from any other email address (other than my official university email or this Gmail) to request WhatsApp/Telegram/WeChat details or any personal information.</p>
+          <p>If you receive any suspicious message claiming to be me, please ignore it and verify using the email address above.</p>
+        </aside>
+      </main>
+    </div>
+    <footer class="footer"><p>© Copyright 2026 Xincheng Li.</p><a href="#top" aria-label="Back to top" title="Back to top">&#8593;</a></footer>
   </body>
 </html>

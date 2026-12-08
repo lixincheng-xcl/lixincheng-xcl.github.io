@@ -6,19 +6,22 @@
     <meta name="description" content="Projects by Xincheng Li.">
     <title>Projects | Xincheng Li</title>
     <link rel="stylesheet" href="styles.css">
+    <script defer src="navigation.js"></script>
   </head>
   <body>
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
         <a class="brand" href="index.html">Xincheng Li</a>
-        <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation">
-        <label class="nav-button" for="nav-toggle"><span></span><span></span><span></span></label>
-        <div class="nav-links">
-          <a href="index.html">About</a>
+        <button class="nav-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" hidden><span></span></button>
+        <div class="nav-links" id="site-menu">
+          <a href="index.html#about">About Me</a>
+          <a href="index.html#research">Research Topics</a>
           <a href="news.html">News</a>
-          <a href="papers.html">Papers</a>
-          <span class="theme-mark" aria-hidden="true"></span>
+          <a href="papers.html">Publications</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#experience">Experience</a>
         </div>
+        <span class="theme-mark" role="img" aria-label="Follows system appearance" title="Follows system appearance">&#9684;</span>
       </nav>
     </header>
     <main class="page inner-page">
