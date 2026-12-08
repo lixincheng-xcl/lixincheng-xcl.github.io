@@ -55,10 +55,10 @@ li + li { margin-top: 0.3em; }
 .layout { display: grid; grid-template-columns: minmax(175px, 16%) minmax(0, 1fr); gap: 5%; align-items: start; margin-top: 28px; }
 .profile { position: sticky; top: 78px; max-height: calc(100vh - 134px); overflow: auto; scrollbar-width: thin; font-size: 15px; }
 .portrait { display: block; width: 100%; max-width: 174px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; padding: 4px; border: 1px solid var(--rule); }
-.identity h1 { margin: 13px 0 5px; font-size: 23px; }
+.identity h1 { margin: 13px 0 5px; font-size: 1.4em; }
 .identity p { margin: 0 0 10px; }
-.profile-role, .location { color: var(--muted); }
-.location { font-size: 14px; }
+.location { display: flex; gap: 6px; align-items: center; }
+.location svg { flex: none; }
 .profiles { display: grid; gap: 1px; }
 .profiles a { display: inline-flex; align-items: center; gap: 9px; min-height: 28px; width: fit-content; color: var(--ink); text-decoration: none; font-size: 14px; }
 .profiles a:hover { color: var(--link); text-decoration: underline; }
@@ -67,6 +67,14 @@ li + li { margin-top: 0.3em; }
 .symbol { font: 18px/1 Arial, sans-serif; }
 .monogram { border-radius: 2px; background: var(--heading); color: var(--bg); font: bold 12px/1 Arial, sans-serif; }
 .orcid { border-radius: 50%; font-size: 10px; }
+.linkedin { color: white; background: #0a71ad; }
+.publication-key a { display: inline-block; }
+.publication-groups h3 { font-size: 17px; margin: 14px 0; }
+.globe { width: 166px; max-width: 100%; margin: 10px auto 0; position: relative; }
+.globe img { display: block; width: 100%; height: auto; }
+.globe-control { position: absolute; right: -9px; bottom: 0; display: grid; place-items: center; width: 30px; height: 30px; background: var(--bg); color: var(--muted); border: 1px solid var(--rule); border-radius: 50%; cursor: pointer; }
+.globe-control::before { content: ""; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.globe-control.playing::before { width: 4px; height: 10px; border: 0; border-inline: 2px solid currentColor; }
 .article { min-width: 0; padding-bottom: 28px; }
 .article section { margin-bottom: 27px; }
 .article h2, .inner-page h1, .inner-page h2 { margin: 0 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: 22px; }
