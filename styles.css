@@ -71,41 +71,44 @@ li + li { margin-top: 0.3em; }
 .publication-key a { display: inline-block; }
 .publication-groups h3 { font-size: 17px; margin: 14px 0; }
 .globe {
-  --surface-opacity: .80;
-  --surface-filter: brightness(1.14) saturate(1.26);
-  --shadow-core: rgb(23 45 64 / 54%);
-  --shadow-mid: rgb(61 94 118 / 29%);
-  width: 166px; max-width: 100%; margin: 24px auto 18px;
-  position: relative; isolation: isolate; border-radius: 50%;
+  width: 150px; max-width: 100%; margin: 24px auto 0;
+  position: relative; isolation: isolate; padding-bottom: 13.25px;
 }
-.globe::before {
-  content: ""; position: absolute; inset: 1.4%; z-index: 1; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse at 30% 21%, rgb(248 254 255 / 38%), transparent 49%),
-              radial-gradient(circle at 43% 36%, transparent 48%, rgb(86 167 209 / 12%) 77%, rgb(225 246 255 / 38%) 99%);
+.globe-surface {
+  position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1;
+  border-radius: 50%; background: #fff;
+}
+.globe-map {
+  position: absolute; width: 900%; height: 200%; top: -79%; left: -195%;
+  animation: globe-travel 24s linear infinite paused;
+}
+.globe-front::before, .globe-back::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("assets/globe-land.webp") 0 0 / 50% 100% repeat-x;
+}
+.globe-back { animation-direction: reverse; }
+.globe-back::before { opacity: .2; transform: scaleX(-1); background-position: 25% 0; }
+/* Auckland's position in the repeating Mercator texture. */
+.globe-pin {
+  z-index: 2; background: radial-gradient(circle at 58.2676% 77.9338%, #04ac13 0 2.6px, transparent 3.4px) 0 0 / 50% 100% repeat-x;
+}
+.globe-surface::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse 56% 40% at 50% 1%, #fff 0%, rgb(255 255 255 / 73%) 40%, transparent 100%);
+  box-shadow: inset 0 -2px 7px rgb(0 0 0 / 12%);
 }
 .globe::after {
-  content: ""; position: absolute; left: 12%; width: 76%; height: 14px;
-  top: calc(100% - 3px); z-index: -1; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse closest-side, var(--shadow-core), var(--shadow-mid) 39%, transparent 100%);
-  filter: blur(1.6px);
+  content: ""; position: absolute; z-index: -1; bottom: 0; left: 0; width: 100%; height: 22.5px; pointer-events: none;
+  background: radial-gradient(ellipse closest-side, rgb(0 0 0 / 85%), rgb(0 0 0 / 49%) 18%, rgb(0 0 0 / 23%) 36%, rgb(0 0 0 / 8%) 57%, transparent 93%);
 }
-.globe img, .globe-frames { opacity: var(--surface-opacity); filter: var(--surface-filter); }
-.globe img { display: block; width: 100%; height: auto; }
-.globe-frames { display: none; position: absolute; inset: 0; border-radius: 50%; background-size: 1200% 1500%; background-repeat: no-repeat; }
+@keyframes globe-travel { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .globe.running:not(.hovered) .globe-surface:not(:focus-visible) .globe-map { animation-play-state: running; }
+}
 @media (prefers-color-scheme: dark) {
-  .globe {
-    --surface-opacity: .78;
-    --surface-filter: brightness(1.07) saturate(1.17);
-    --shadow-core: rgb(0 4 8 / 90%);
-    --shadow-mid: rgb(2 12 21 / 65%);
-  }
+  .globe-surface { background: #eaf4f9; }
+  .globe-back::before { opacity: .24; }
 }
-.globe.ready img { visibility: hidden; }
-/* Each row has 12 frames; both axes advance on the same 100 ms clock. */
-.globe.ready .globe-frames { display: block; animation: globe-column 1.2s steps(12) infinite, globe-row 18s steps(15) infinite; }
-.globe.paused .globe-frames, .globe .globe-frames:focus-visible { animation-play-state: paused; }
-@keyframes globe-column { to { background-position-x: calc(100% * 12 / 11); } }
-@keyframes globe-row { to { background-position-y: calc(100% * 15 / 14); } }
 .article { min-width: 0; padding-bottom: 28px; }
 .article section { margin-bottom: 27px; }
 .article h2, .inner-page h1, .inner-page h2 { margin: 0 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: 22px; }

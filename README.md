@@ -16,4 +16,4 @@ Pages included:
 - `teaching.html`
 - `404.html`
 
-The small rotating globe uses a local WebP sprite sheet rendered with Three.js using [Natural Earth](https://www.naturalearthdata.com/) geography from [world-atlas](https://github.com/topojson/world-atlas). It pauses in place on hover or keyboard focus. The green dot marks Auckland, not visitor activity. A still image is used when motion is reduced or JavaScript is unavailable.
+The 150 px footer globe layers two counter-moving Mercator maps under a stationary highlight, with a separate contact shadow. Its local map mask uses [Natural Earth](https://www.naturalearthdata.com/) 1:50m geography from [world-atlas](https://github.com/topojson/world-atlas). The green dot follows Auckland on the front map; no visitor activity is collected or simulated. The globe pauses on hover or keyboard focus and stays still with reduced motion or JavaScript disabled.

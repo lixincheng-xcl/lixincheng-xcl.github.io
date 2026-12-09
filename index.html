@@ -134,8 +134,11 @@
         </aside>
 
         <div class="globe" id="visitor-globe">
-          <img id="earth" src="assets/globe-still.webp" width="160" height="160" loading="lazy" alt="World globe with Auckland, New Zealand marked in green">
-          <span class="globe-frames" role="img" tabindex="0" aria-label="Rotating globe with Auckland marked in green. Hover or focus to pause."></span>
+          <div class="globe-surface" role="img" tabindex="0" aria-label="Rotating world globe. The green dot marks Auckland, New Zealand. Hover or focus to pause.">
+            <span class="globe-map globe-back" aria-hidden="true"></span>
+            <span class="globe-map globe-front" aria-hidden="true"></span>
+            <span class="globe-map globe-pin" aria-hidden="true"></span>
+          </div>
         </div>
       </main>
     </div>
