@@ -70,11 +70,16 @@ li + li { margin-top: 0.3em; }
 .linkedin { color: white; background: #0a71ad; }
 .publication-key a { display: inline-block; }
 .publication-groups h3 { font-size: 17px; margin: 14px 0; }
-.globe { width: 166px; max-width: 100%; margin: 24px auto 0; position: relative; }
-.globe img { display: block; width: 100%; height: auto; }
-.globe-control { position: absolute; right: -9px; bottom: 0; display: grid; place-items: center; width: 30px; height: 30px; background: var(--bg); color: var(--muted); border: 1px solid var(--rule); border-radius: 50%; cursor: pointer; }
-.globe-control::before { content: ""; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
-.globe-control.playing::before { width: 4px; height: 10px; border: 0; border-inline: 2px solid currentColor; }
+.globe { width: 166px; max-width: 100%; margin: 24px auto 12px; position: relative; border-radius: 50%; }
+.globe::after { content: ""; position: absolute; top: 100%; left: 19%; width: 62%; height: 10px; border-radius: 50%; background: radial-gradient(ellipse, rgb(0 0 0 / 34%), transparent 72%); filter: blur(1px); pointer-events: none; }
+.globe img { display: block; width: 100%; height: auto; opacity: .82; }
+.globe-frames { display: none; position: absolute; inset: 0; border-radius: 50%; background-size: 1200% 1500%; background-repeat: no-repeat; opacity: .82; }
+.globe.ready img { visibility: hidden; }
+/* Each row has 12 frames; both axes advance on the same 100 ms clock. */
+.globe.ready .globe-frames { display: block; animation: globe-column 1.2s steps(12) infinite, globe-row 18s steps(15) infinite; }
+.globe.paused .globe-frames, .globe .globe-frames:focus-visible { animation-play-state: paused; }
+@keyframes globe-column { to { background-position-x: calc(100% * 12 / 11); } }
+@keyframes globe-row { to { background-position-y: calc(100% * 15 / 14); } }
 .article { min-width: 0; padding-bottom: 28px; }
 .article section { margin-bottom: 27px; }
 .article h2, .inner-page h1, .inner-page h2 { margin: 0 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: 22px; }

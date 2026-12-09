@@ -16,4 +16,4 @@ Pages included:
 - `teaching.html`
 - `404.html`
 
-The small rotating globe is a locally hosted WebP animation rendered with Three.js using [Natural Earth](https://www.naturalearthdata.com/) geography from [world-atlas](https://github.com/topojson/world-atlas). The green dot marks Auckland, not visitor activity. A still image is used when motion is reduced or JavaScript is unavailable.
+The small rotating globe uses a local WebP sprite sheet rendered with Three.js using [Natural Earth](https://www.naturalearthdata.com/) geography from [world-atlas](https://github.com/topojson/world-atlas). It pauses in place on hover or keyboard focus. The green dot marks Auckland, not visitor activity. A still image is used when motion is reduced or JavaScript is unavailable.
