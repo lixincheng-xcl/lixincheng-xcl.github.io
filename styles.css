@@ -70,7 +70,7 @@ li + li { margin-top: 0.3em; }
 .linkedin { color: white; background: #0a71ad; }
 .publication-key a { display: inline-block; }
 .publication-groups h3 { font-size: 17px; margin: 14px 0; }
-.globe { width: 166px; max-width: 100%; margin: 10px auto 0; position: relative; }
+.globe { width: 166px; max-width: 100%; margin: 24px auto 0; position: relative; }
 .globe img { display: block; width: 100%; height: auto; }
 .globe-control { position: absolute; right: -9px; bottom: 0; display: grid; place-items: center; width: 30px; height: 30px; background: var(--bg); color: var(--muted); border: 1px solid var(--rule); border-radius: 50%; cursor: pointer; }
 .globe-control::before { content: ""; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
