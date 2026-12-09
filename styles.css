@@ -84,17 +84,17 @@ li + li { margin-top: 0.3em; }
 }
 .globe-front::before, .globe-back::before {
   content: ""; position: absolute; inset: 0;
-  background: url("assets/globe-land.webp") 0 0 / 50% 100% repeat-x;
+  background: url("assets/globe-land.svg") 0 0 / 50% 100% repeat-x;
 }
 .globe-back { animation-direction: reverse; }
 .globe-back::before { opacity: .2; transform: scaleX(-1); background-position: 25% 0; }
 /* Auckland's position in the repeating Mercator texture. */
 .globe-pin {
-  z-index: 2; background: radial-gradient(circle at 58.2676% 77.9338%, #04ac13 0 2.6px, transparent 3.4px) 0 0 / 50% 100% repeat-x;
+  z-index: 2; background: radial-gradient(circle at 58.2676% 77.9338%, #009c32 0 2.65px, #fff 2.95px 3.35px, transparent 3.65px) 0 0 / 50% 100% repeat-x;
 }
 .globe-surface::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse 56% 40% at 50% 1%, #fff 0%, rgb(255 255 255 / 73%) 40%, transparent 100%);
+  background: radial-gradient(ellipse 48% 32% at 50% 1%, rgb(255 255 255 / 79%), rgb(255 255 255 / 38%) 44%, transparent 100%);
   box-shadow: inset 0 -2px 7px rgb(0 0 0 / 12%);
 }
 .globe::after {
