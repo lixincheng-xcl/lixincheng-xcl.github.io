@@ -70,10 +70,36 @@ li + li { margin-top: 0.3em; }
 .linkedin { color: white; background: #0a71ad; }
 .publication-key a { display: inline-block; }
 .publication-groups h3 { font-size: 17px; margin: 14px 0; }
-.globe { width: 166px; max-width: 100%; margin: 24px auto 12px; position: relative; border-radius: 50%; }
-.globe::after { content: ""; position: absolute; top: 100%; left: 19%; width: 62%; height: 10px; border-radius: 50%; background: radial-gradient(ellipse, rgb(0 0 0 / 34%), transparent 72%); filter: blur(1px); pointer-events: none; }
-.globe img { display: block; width: 100%; height: auto; opacity: .82; }
-.globe-frames { display: none; position: absolute; inset: 0; border-radius: 50%; background-size: 1200% 1500%; background-repeat: no-repeat; opacity: .82; }
+.globe {
+  --surface-opacity: .80;
+  --surface-filter: brightness(1.14) saturate(1.26);
+  --shadow-core: rgb(23 45 64 / 54%);
+  --shadow-mid: rgb(61 94 118 / 29%);
+  width: 166px; max-width: 100%; margin: 24px auto 18px;
+  position: relative; isolation: isolate; border-radius: 50%;
+}
+.globe::before {
+  content: ""; position: absolute; inset: 1.4%; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 21%, rgb(248 254 255 / 38%), transparent 49%),
+              radial-gradient(circle at 43% 36%, transparent 48%, rgb(86 167 209 / 12%) 77%, rgb(225 246 255 / 38%) 99%);
+}
+.globe::after {
+  content: ""; position: absolute; left: 12%; width: 76%; height: 14px;
+  top: calc(100% - 3px); z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse closest-side, var(--shadow-core), var(--shadow-mid) 39%, transparent 100%);
+  filter: blur(1.6px);
+}
+.globe img, .globe-frames { opacity: var(--surface-opacity); filter: var(--surface-filter); }
+.globe img { display: block; width: 100%; height: auto; }
+.globe-frames { display: none; position: absolute; inset: 0; border-radius: 50%; background-size: 1200% 1500%; background-repeat: no-repeat; }
+@media (prefers-color-scheme: dark) {
+  .globe {
+    --surface-opacity: .78;
+    --surface-filter: brightness(1.07) saturate(1.17);
+    --shadow-core: rgb(0 4 8 / 90%);
+    --shadow-mid: rgb(2 12 21 / 65%);
+  }
+}
 .globe.ready img { visibility: hidden; }
 /* Each row has 12 frames; both axes advance on the same 100 ms clock. */
 .globe.ready .globe-frames { display: block; animation: globe-column 1.2s steps(12) infinite, globe-row 18s steps(15) infinite; }
